@@ -1,0 +1,164 @@
+/* ============================================================
+   style.css — Dark Mode Toggle
+
+   HOW IT WORKS:
+   Light theme values are defined in :root.
+   The dark theme block below overrides only the tokens that change.
+   JavaScript toggles data-theme="dark" on the <html> element.
+   Every element that uses CSS variables automatically reacts.
+============================================================ */
+
+
+/* ============================================================
+   DESIGN TOKENS — LIGHT (default)
+============================================================ */
+:root {
+  --color-bg:      #f8f8f6;
+  --color-surface: #ffffff;
+  --color-border:  #e4e3df;
+  --color-text:    #1c1b18;
+  --color-soft:    #7a7870;
+  --color-accent:  #2563eb;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  --radius: 12px;
+}
+
+/* ── Dark theme — only overrides tokens that need to change ── */
+[data-theme="dark"] {
+  --color-bg:      #111112;
+  --color-surface: #1a1a1c;
+  --color-border:  #2a2a2e;
+  --color-text:    #e8e7e3;
+  --color-soft:    #7a7880;
+  --color-accent:  #818cf8;   /* lighter indigo works better on dark bg */
+}
+
+
+/* ============================================================
+   RESET
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background:  var(--color-bg);
+  color:       var(--color-text);
+  min-height:  100vh;
+  transition:  background 0.25s, color 0.25s;
+}
+
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar {
+  height:          60px;
+  background:      var(--color-surface);
+  border-bottom:   1px solid var(--color-border);
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         0 28px;
+  transition:      background 0.25s, border-color 0.25s;
+}
+
+.navbar__logo       { font-size: 18px; font-weight: 700; color: var(--color-text); }
+.navbar__logo span  { color: var(--color-accent); }
+
+
+/* ============================================================
+   TOGGLE SWITCH
+   A pill-shaped track with a sliding white circle inside.
+   No images or icon fonts needed — pure CSS.
+============================================================ */
+.toggle-wrapper {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+}
+
+.toggle-label {
+  font-size:   13px;
+  font-weight: 500;
+  color:       var(--color-soft);
+  transition:  color 0.25s;
+  min-width:   30px;   /* prevents layout shift when "Light"/"Dark" swap */
+}
+
+/* Pill track */
+.toggle-track {
+  width:         50px; height: 27px;
+  background:    var(--color-border);
+  border-radius: 100px;
+  border:        none;
+  cursor:        pointer;
+  position:      relative;
+  transition:    background 0.25s;
+}
+
+[data-theme="dark"] .toggle-track { background: var(--color-accent); }
+
+/* Sliding white circle (thumb) */
+.toggle-thumb {
+  width:         21px; height: 21px;
+  background:    #ffffff;
+  border-radius: 50%;
+  position:      absolute;
+  top: 3px; left: 3px;
+  transition:    transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+  box-shadow:    0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .toggle-thumb { transform: translateX(23px); }
+
+
+/* ============================================================
+   PAGE CONTENT
+============================================================ */
+.content {
+  max-width: 720px;
+  margin:    0 auto;
+  padding:   48px 24px;
+}
+
+.content h1    { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+.content > p   { font-size: 15px; font-weight: 300; color: var(--color-soft); line-height: 1.8; margin-bottom: 32px; transition: color 0.25s; }
+.content code  { font-family: monospace; font-size: 14px; }
+
+/* Three demo cards */
+.card-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   16px;
+  margin-bottom:         32px;
+}
+
+.demo-card {
+  background:    var(--color-surface);
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding:       20px;
+  transition:    background 0.25s, border-color 0.25s;
+}
+.demo-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.demo-card p  { font-size: 13px; color: var(--color-soft); line-height: 1.65; transition: color 0.25s; }
+
+/* Code block */
+.code-block {
+  background:    var(--color-surface);
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding:       18px 20px;
+  font-family:   monospace;
+  font-size:     13px;
+  color:         var(--color-accent);
+  line-height:   1.7;
+  white-space:   pre;
+  overflow-x:    auto;
+  transition:    background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: 1fr; }
+}

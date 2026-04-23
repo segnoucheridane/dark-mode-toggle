@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Mode Toggle</title>
+
+  <!--
+    Anti-flash script — must run BEFORE the page renders.
+    Reads the saved theme from localStorage and applies it
+    immediately so the user never sees a white flash on load.
+  -->
+  <script>
+    (function () {
+      var saved  = localStorage.getItem("theme");
+      var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || system);
+    }());
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <span class="navbar__logo">Theme<span>.</span></span>
+    <div class="toggle-wrapper">
+      <span class="toggle-label" id="toggle-label">Light</span>
+      <button class="toggle-track"
+              id="theme-toggle"
+              aria-label="Switch theme"
+              role="switch"
+              aria-checked="false">
+        <span class="toggle-thumb"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <h1>Dark mode toggle</h1>
+    <p>
+      The theme is controlled by a <code>data-theme</code> attribute on the
+      <code>html</code> element. Light values live in <code>:root</code>;
+      the dark theme only overrides the tokens that need to change.
+      Your choice is saved to <code>localStorage</code> and restored on every visit.
+    </p>
+
+    <div class="card-grid">
+      <div class="demo-card">
+        <h3>No flash on load</h3>
+        <p>The saved theme is applied before the page renders, so there is no white flicker.</p>
+      </div>
+      <div class="demo-card">
+        <h3>Persisted choice</h3>
+        <p>The preference is saved to localStorage and remembered across sessions.</p>
+      </div>
+      <div class="demo-card">
+        <h3>System-aware</h3>
+        <p>On first visit, defaults to the device's OS light or dark preference.</p>
+      </div>
+    </div>
+
+    <div class="code-block">/* How to add dark support to any element */
+[data-theme="dark"] .your-element {
+  background: var(--color-surface);
+  color:      var(--color-text);
+}</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
